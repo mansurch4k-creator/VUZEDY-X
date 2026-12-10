@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VUZEDY Hub — Visual Demo</title>
+<style>
+:root{--bg:#07111f;--panel:#101f35;--panel2:#142945;--ice:#62d5ff;--ice2:#a8ecff;--text:#eff9ff;--muted:#8ca9c2;--line:#24435f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#153b5a 0,#09182a 45%,#050b14 100%);color:var(--text);font:14px/1.4 system-ui,Segoe UI,Arial;min-height:100vh;display:grid;place-items:center;padding:18px}
+.shell{width:min(960px,100%);display:grid;grid-template-columns:280px 1fr;gap:14px}
+.panel{background:linear-gradient(160deg,#12263eec,#091727f5);border:1px solid #2a5272;border-radius:18px;box-shadow:0 18px 55px #0009,inset 0 1px #ffffff12;overflow:hidden}
+header{padding:18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:3px;font-size:21px;color:var(--ice2);text-shadow:0 0 18px #46cfff88}
+.dev{font-size:10px;color:#071522;background:linear-gradient(90deg,var(--ice),var(--ice2));padding:4px 7px;border-radius:6px;font-weight:900}
+.identity{padding:14px 18px;color:var(--muted);font-size:12px}.identity b{color:var(--text)}
+nav{padding:0 12px 14px;display:grid;gap:7px}
+.tab{padding:11px 12px;border:1px solid transparent;border-radius:10px;color:var(--muted);background:transparent;text-align:left;cursor:pointer;font-weight:700}
+.tab.active,.tab:hover{background:#153451;border-color:#2c668b;color:var(--ice2)}
+.content{padding:18px}.topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font-size:18px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.status{color:#8fffc1;font-size:11px}.setting{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;margin:9px 0;background:#0b1a2b;border:1px solid var(--line);border-radius:12px}
+.setting b{display:block}.setting small{color:var(--muted)}
+.switch{width:42px;height:24px;border:0;border-radius:20px;background:#34485b;padding:3px;cursor:pointer;transition:.2s}
+.switch:after{content:"";display:block;width:18px;height:18px;background:#d5e7f2;border-radius:50%;transition:.2s}
+.switch.on{background:#168cc0}.switch.on:after{transform:translateX(18px);background:white}
+.stage{min-height:420px;position:relative;background:linear-gradient(#102c43,#071321);overflow:hidden}
+.stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#4ba9d01a 1px,transparent 1px),linear-gradient(90deg,#4ba9d01a 1px,transparent 1px);background-size:36px 36px;transform:perspective(500px) rotateX(58deg) scale(1.5);transform-origin:bottom;opacity:.5}
+.scene-label{position:absolute;left:16px;top:15px;color:#9fcce2;font-size:11px;letter-spacing:1.5px}
+.fov{position:absolute;width:190px;height:190px;border:1.5px solid #63d9ff99;border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%);box-shadow:0 0 24px #39caff22;pointer-events:none;transition:.2s}
+.crosshair{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);color:#a8edff;font-size:24px;text-shadow:0 0 12px #4bd6ff}
+.dummy{position:absolute;bottom:78px;width:48px;height:110px;display:flex;align-items:center;flex-direction:column;filter:drop-shadow(0 0 8px #45d6ff66)}
+.dummy.one{left:25%}.dummy.two{left:66%}
+.head{width:25px;height:25px;border-radius:50%;background:#b4d8e8;border:2px solid #65d7ff}
+.body{width:37px;height:48px;margin-top:4px;border-radius:9px 9px 5px 5px;background:linear-gradient(90deg,#285f82,#63c8eb,#285f82);border:1px solid #8de8ff}
+.legs{display:flex;gap:5px}.legs i{display:block;width:12px;height:30px;background:#284b68;border-radius:3px}
+.tag{margin-top:4px;font-size:10px;color:#9deaff;background:#092238dd;padding:2px 6px;border:1px solid #3e9fc7;border-radius:5px;white-space:nowrap}
+.hidden{display:none!important}
+.actions{display:flex;gap:8px;margin-top:14px}.action{border:1px solid #357ba0;color:var(--ice2);background:#10304a;border-radius:9px;padding:9px 13px;font-weight:700;cursor:pointer}.action.danger{border-color:#81495b;color:#ffc1ce;background:#321c2a}
+.footer{padding:12px 18px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;display:flex;justify-content:space-between}
+.fab{position:fixed;right:18px;bottom:18px;width:54px;height:54px;border-radius:50%;border:1px solid #8be7ff;background:linear-gradient(145deg,#1a668d,#09253e);color:white;font-size:22px;font-weight:900;box-shadow:0 0 25px #42caff66;cursor:pointer;display:none}
+@media(max-width:650px){.shell{grid-template-columns:1fr}.side nav{grid-template-columns:repeat(3,1fr)}.tab{text-align:center;padding:9px 5px;font-size:12px}.stage{min-height:360px}.content{padding:14px}}
+</style>
+</head>
+<body>
+<div class="shell" id="app">
+ <aside class="panel side">
+  <header><div class="brand">VUZEDY</div><span class="dev">[DEV]</span></header>
+  <div class="identity">Developer<br><b>Voidware123460</b></div>
+  <nav>
+   <button class="tab active" data-tab="visuals">◉ Visuals</button>
+   <button class="tab" data-tab="crosshair">✣ Crosshair</button>
+   <button class="tab" data-tab="about">◇ About</button>
+  </nav>
+  <div class="footer"><span>VUZEDY HUB</span><span>v2.0 BETA</span></div>
+ </aside>
+ <main class="panel">
+  <header><div><div style="font-weight:800">VISUAL CONTROL</div><div class="sub">Ice Blue • Browser Demo</div></div><span class="status">● DEMO ONLINE</span></header>
+  <section class="content" id="visuals">
+   <div class="topline"><div><h1>Visuals</h1><div class="sub">Тестовые манекены в демо-сцене</div></div></div>
+   <div class="setting"><div><b>Dummy Highlights</b><small>Подсветка тренировочных манекенов</small></div><button class="switch on" data-toggle="highlights" aria-label="Подсветка"></button></div>
+   <div class="setting"><div><b>FOV Circle</b><small>Декоративный круг в центре сцены</small></div><button class="switch on" data-toggle="fov" aria-label="FOV Circle"></button></div>
+   <div class="setting"><div><b>Player Tags</b><small>Метки TEST TARGET над манекенами</small></div><button class="switch on" data-toggle="tags" aria-label="Метки"></button></div>
+   <div class="actions"><button class="action" id="reset">Reset settings</button><button class="action danger" id="minimize">Minimize</button><button class="action danger" id="close">Close</button></div>
+  </section>
+  <section class="content hidden" id="crosshair">
+   <h1>Crosshair</h1><div class="sub">Настройки прицела только для этой демо-сцены</div>
+   <div class="setting"><div><b>Show Crosshair</b><small>Показать центральный маркер</small></div><button class="switch on" data-toggle="crosshair" aria-label="Прицел"></button></div>
+   <div class="setting"><div><b>Crosshair Style</b><small>Статичный знак в центре сцены</small></div><span style="color:var(--ice2);font-size:20px">+</span></div>
+  </section>
+  <section class="content hidden" id="about">
+   <h1>About VUZEDY</h1><p style="color:var(--muted)">VUZEDY Hub v2.0 BETA — безопасный интерактивный макет интерфейса. Он работает только в этой веб-странице и не подключается к Roblox или другим игрокам.</p>
+   <div class="setting"><div><b>Developer</b><small>Voidware123460</small></div><span class="dev">[DEV]</span></div>
+  </section>
+ </main>
+ <section class="panel stage" aria-label="Демо-сцена">
+  <div class="scene-label">TRAINING ROOM / VISUAL PREVIEW</div>
+  <div class="fov" id="fov"></div><div class="crosshair" id="cross">+</div>
+  <div class="dummy one"><div class="head"></div><div class="body"></div><div class="legs"><i></i><i></i></div><span class="tag">TEST TARGET 01</span></div>
+  <div class="dummy two"><div class="head"></div><div class="body"></div><div class="legs"><i></i><i></i></div><span class="tag">TEST TARGET 02</span></div>
+ </section>
+</div>
+<button class="fab" id="restore" aria-label="Открыть VUZEDY">V</button>
+<script>
+const app=document.getElementById('app');
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));
+ ['visuals','crosshair','about'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==btn.dataset.tab));
+}));
+const switches={highlights:true,fov:true,tags:true,crosshair:true};
+function render(){
+ document.querySelectorAll('[data-toggle]').forEach(b=>b.classList.toggle('on',switches[b.dataset.toggle]));
+ document.querySelectorAll('.dummy').forEach(d=>d.style.opacity=switches.highlights?'1':'.45');
+ document.getElementById('fov').style.display=switches.fov?'block':'none';
+ document.querySelectorAll('.tag').forEach(t=>t.style.display=switches.tags?'block':'none');
+ document.getElementById('cross').style.display=switches.crosshair?'block':'none';
+}
+document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{switches[b.dataset.toggle]=!switches[b.dataset.toggle];render()}));
+document.getElementById('reset').addEventListener('click',()=>{Object.keys(switches).forEach(k=>switches[k]=true);render()});
+document.getElementById('minimize').addEventListener('click',()=>{app.style.display='none';document.getElementById('restore').style.display='block'});
+document.getElementById('restore').addEventListener('click',()=>{app.style.display='grid';document.getElementById('restore').style.display='none'});
+document.getElementById('close').addEventListener('click',()=>{app.style.display='none';document.getElementById('restore').style.display='none'});
+render();
+</script>
+</body></html>
